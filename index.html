@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Chiste</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background-color: white;
+    }
+
+    h1 {
+      color: black;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #chiste {
+      margin-top: 20px;
+      font-size: 18px;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <h1>Chistes</h1>
+  <button id="btn-chiste">Dame un chiste</button>
+  <p id="chiste">Haz clic en el botón para ver un chiste.</p>
+
+  <script>
+    document.getElementById("btn-chiste").addEventListener("click", function() {
+      fetch("https://api.chucknorris.io/jokes/random")
+        .then(function(respuesta) {
+          return respuesta.json();
+        })
+        .then(function(datos) {
+          document.getElementById("chiste").textContent = datos.value;
+        })
+        .catch(function(error) {
+          document.getElementById("chiste").textContent = "Ups, algo salió mal.";
+          console.error("Error al obtener el chiste:", error);
+        });
+    });
+  </script>
+</body>
+</html>
